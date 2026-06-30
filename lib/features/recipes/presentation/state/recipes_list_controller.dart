@@ -10,6 +10,14 @@ class RecipesListController extends StateNotifier<RecipesListState> {
 
   final GetRecipesUseCase _getRecipesUseCase;
 
+  void selectMealType(String mealType) {
+    if (state.selectedMealType == mealType) {
+      return;
+    }
+
+    state = state.copyWith(selectedMealType: mealType);
+  }
+
   Future<void> loadRecipes() async {
     if (state.recipes.isEmpty) {
       state = state.copyWith(
@@ -25,9 +33,10 @@ class RecipesListController extends StateNotifier<RecipesListState> {
 
     try {
       final recipes = await _getRecipesUseCase();
-      state = RecipesListState(
+      state = state.copyWith(
         status: RecipesListStatus.loaded,
         recipes: recipes,
+        errorMessage: null,
       );
     } on AppException catch (error) {
       state = state.copyWith(

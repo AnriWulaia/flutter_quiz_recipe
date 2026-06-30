@@ -29,7 +29,10 @@ class AppTheme {
   }
 
   static ThemeData _theme(ColorScheme colorScheme) {
-    final textTheme = GoogleFonts.manropeTextTheme();
+    final textTheme = GoogleFonts.manropeTextTheme().apply(
+      bodyColor: colorScheme.onSurface,
+      displayColor: colorScheme.onSurface,
+    );
 
     return ThemeData(
       useMaterial3: true,
